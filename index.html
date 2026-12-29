@@ -5,139 +5,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sizmara</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: #fff;
+  color: #292929;
   font-family: Arial, sans-serif;
-  color: #242424;
 }
 
 .top-section {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
   padding: 48px 7%;
   min-height: 50vh;
-}
-
-.login-area {
-  width: 290px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -1px;
-  margin-bottom: 30px;
-}
-
-.login-area h2 {
-  font-size: 17px;
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-
-input {
-  width: 100%;
-  padding: 11px 12px;
-  margin-bottom: 10px;
-  border: 1px solid #dedede;
-  border-radius: 5px;
-  font-size: 12px;
-}
-
-a {
-  color: #555;
-  font-size: 11px;
-  text-decoration: none;
-}
-
-.forgot {
-  display: block;
-  text-align: right;
-  margin: 2px 0 15px;
-}
-
-button {
-  width: 100%;
-  padding: 11px;
-  border: none;
-  border-radius: 5px;
-  background: #222;
-  color: white;
-  font-size: 12px;
-  cursor: pointer;
-  margin-bottom: 9px;
-}
-
-.register {
-  background: white;
-  color: #222;
-  border: 1px solid #dedede;
+  gap: 7%;
 }
 
 .art-area {
-  width: 290px;
-  height: 290px;
-  position: relative;
+  width: min(43vw, 440px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .art-area img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 3px;
+  display: block;
+  border: 0;
+  border-radius: 0;
 }
 
-/* Playful abstract accents */
-.art-area::before {
-  content: "";
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  background: #e83e36;
-  border-radius: 50%;
-  top: -17px;
-  right: 28px;
+.login-area {
+  width: 270px;
+  padding-top: 8px;
 }
 
-.art-area::after {
-  content: "✳";
-  position: absolute;
-  color: #e9b72d;
-  font-size: 29px;
-  bottom: -20px;
-  left: -22px;
+.logo {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin-bottom: 36px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 20px;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  color: #777;
+  font-size: 10px;
+  text-decoration: none;
+  margin: 0 0 16px;
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 9px;
+  border: 1px solid #292929;
+  border-radius: 4px;
+  background: #292929;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.register {
+  background: white;
+  color: #292929;
+  border-color: #e5e5e5;
 }
 
 @media (max-width: 650px) {
   .top-section {
     flex-direction: column;
-    gap: 45px;
     padding: 30px 8%;
-  }
-
-  .login-area, .art-area {
-    width: 100%;
-    max-width: 290px;
+    gap: 35px;
   }
 
   .art-area {
-    height: 290px;
+    width: 100%;
+    max-width: 400px;
+    order: 0;
+  }
+
+  .login-area {
+    width: 100%;
+    max-width: 320px;
+    order: 1;
   }
 }
 </style>
 </head>
 
 <body>
-
 <div class="top-section">
+
+  <div class="art-area">
+    <img src="sunmoonstars.png" alt="Sizmara abstract sky artwork">
+  </div>
 
   <div class="login-area">
     <div class="logo">sizmara.</div>
@@ -146,9 +130,7 @@ button {
     <form onsubmit="event.preventDefault(); alert('Login coming soon!');">
       <input type="email" placeholder="Email address" required>
       <input type="password" placeholder="Password" required>
-
       <a class="forgot" href="#">Forgot password?</a>
-
       <button type="submit">Log in</button>
       <button type="button" class="register"
         onclick="alert('Registration coming soon!')">
@@ -157,11 +139,6 @@ button {
     </form>
   </div>
 
-  <div class="art-area">
-    <img src="sunmoonstars.png" alt="Sizmara sky illustration">
-  </div>
-
 </div>
-
 </body>
 </html>
